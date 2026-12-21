@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight, Menu, X, Mail, Phone, MessageCircle,
   Palette, PenTool, Camera, Layers, Sparkles, ChevronDown,
-  User, BriefcaseBusiness, Image, Send
+  Send, Snowflake, Gift, Star
 } from "lucide-react";
 
 const LOGO = "https://ik.imagekit.io/74xswq0gzg/IMG-20261220-WA0015.jpg";
@@ -77,14 +77,22 @@ const categories = [
   "Other Designs"
 ];
 
+const snowflakes = Array.from({ length: 34 }, (_, i) => ({
+  id: i,
+  left: `${(i * 29 + 7) % 100}%`,
+  delay: `${(i % 9) * -1.4}s`,
+  duration: `${9 + (i % 8) * 1.8}s`,
+  size: `${5 + (i % 5) * 2}px`
+}));
+
 function Reveal({ children, className = "" }) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 35 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 55, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.7, ease: "easeOut" }}
+      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -155,17 +163,24 @@ function Hero() {
           key={slide}
           className="hero-photo"
           style={{ backgroundImage: `url("${PHOTOS[slide]}")` }}
-          initial={{ opacity: 0, scale: 1.06 }}
+          initial={{ opacity: 0, scale: 1.09 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.1, ease: "easeInOut" }}
+          transition={{ duration: 1.4, ease: "easeInOut" }}
         />
       </AnimatePresence>
 
       <div className="hero-overlay" />
 
       <div className="hero-top">
-        <img src={LOGO} alt="Creative Authority" className="hero-logo" />
+        <motion.img
+          src={LOGO}
+          alt="Creative Authority"
+          className="hero-logo"
+          initial={{ opacity: 0, y: -25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+        />
         <span className="hero-index">
           0{slide + 1} <i>/ 02</i>
         </span>
@@ -174,9 +189,9 @@ function Hero() {
       <div className="hero-content">
         <motion.span
           className="eyebrow light"
-          initial={{ opacity: 0, x: -35 }}
+          initial={{ opacity: 0, x: -45 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.9 }}
         >
           THE CREATIVE EXPERIENCE
         </motion.span>
@@ -184,10 +199,10 @@ function Hero() {
         <AnimatePresence mode="wait">
           <motion.div
             key={slide}
-            initial={{ opacity: 0, y: 35 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -25 }}
-            transition={{ duration: 0.65 }}
+            initial={{ opacity: 0, y: 45, filter: "blur(8px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            exit={{ opacity: 0, y: -25, filter: "blur(5px)" }}
+            transition={{ duration: 0.8 }}
           >
             <h1>
               {slide === 0 ? (
@@ -205,14 +220,19 @@ function Hero() {
           </motion.div>
         </AnimatePresence>
 
-        <div className="hero-actions">
+        <motion.div
+          className="hero-actions"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.45, duration: 0.8 }}
+        >
           <a href="#portfolio" className="btn-green">
             EXPLORE MY WORK <ArrowUpRight size={18} />
           </a>
           <a href="#about" className="btn-outline">
             DISCOVER MY STORY
           </a>
-        </div>
+        </motion.div>
       </div>
 
       <motion.div
@@ -225,8 +245,8 @@ function Hero() {
 
       <motion.div
         className="hero-floating-note"
-        animate={{ y: [0, -10, 0] }}
-        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        animate={{ y: [0, -12, 0], rotate: [0, 2, 0] }}
+        transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
       >
         <Sparkles size={17} />
         <span>DESIGNED TO STAND OUT</span>
@@ -247,7 +267,7 @@ function Hero() {
         <span>SCROLL TO EXPLORE</span>
 
         <motion.div
-          animate={{ y: [0, 8, 0] }}
+          animate={{ y: [0, 9, 0] }}
           transition={{ repeat: Infinity, duration: 1.5 }}
         >
           <ChevronDown size={22} />
@@ -307,9 +327,14 @@ function About() {
 
         <Reveal className="about-copy">
           <span className="green-label">HELLO, I'M CREATIVE AUTHORITY.</span>
-          <h3>
+          <motion.h3
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.15 }}
+          >
             Every idea deserves a voice and every brand deserves to be remembered.
-          </h3>
+          </motion.h3>
 
           <p>
             I'm Creative Authority. I turn creativity into authority.
@@ -358,8 +383,11 @@ function Services() {
             <motion.div
               className="service-item"
               key={service.title}
-              whileHover={{ x: 8 }}
-              transition={{ duration: 0.3 }}
+              initial={{ opacity: 0, x: -35 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              whileHover={{ x: 10, scale: 1.01 }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
             >
               <span className="service-number">0{i + 1}</span>
               <div className="service-icon"><Icon size={24} /></div>
@@ -432,10 +460,11 @@ function Portfolio() {
               type="button"
               key={project.image}
               className="real-project-card"
-              initial={{ opacity: 0, scale: 0.94, y: 20 }}
+              initial={{ opacity: 0, scale: 0.92, y: 25 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.35 }}
+              exit={{ opacity: 0, scale: 0.92 }}
+              whileHover={{ y: -7 }}
+              transition={{ duration: 0.4 }}
               onClick={() => setSelectedImage(project)}
               aria-label={`View ${project.title}`}
             >
@@ -533,6 +562,130 @@ function Philosophy() {
   );
 }
 
+/* CHRISTMAS CELEBRATION */
+
+function ChristmasSection() {
+  return (
+    <section className="christmas-section" id="christmas">
+      <div className="christmas-lights" aria-hidden="true">
+        {Array.from({ length: 24 }, (_, i) => (
+          <span key={i} style={{ "--light-index": i }} />
+        ))}
+      </div>
+
+      <div className="christmas-snow" aria-hidden="true">
+        {snowflakes.map(flake => (
+          <span
+            key={flake.id}
+            style={{
+              left: flake.left,
+              animationDelay: flake.delay,
+              animationDuration: flake.duration,
+              width: flake.size,
+              height: flake.size
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="christmas-glow christmas-glow-one" />
+      <div className="christmas-glow christmas-glow-two" />
+
+      <div className="christmas-content">
+        <motion.div
+          className="christmas-topline"
+          initial={{ opacity: 0, y: -25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
+          <Snowflake size={19} />
+          <span>A SEASON OF JOY, LOVE & NEW BEGINNINGS</span>
+          <Snowflake size={19} />
+        </motion.div>
+
+        <motion.div
+          className="christmas-icon-row"
+          initial={{ opacity: 0, scale: 0.5, rotate: -15 }}
+          whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+          viewport={{ once: true }}
+          transition={{ type: "spring", stiffness: 120, damping: 9 }}
+        >
+          <Star className="christmas-star" size={27} />
+          <Gift className="christmas-gift" size={42} />
+          <Star className="christmas-star" size={27} />
+        </motion.div>
+
+        <motion.span
+          className="christmas-eyebrow"
+          initial={{ opacity: 0, letterSpacing: "0px" }}
+          whileInView={{ opacity: 1, letterSpacing: "5px" }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.2 }}
+        >
+          SEASON'S GREETINGS
+        </motion.span>
+
+        <motion.h2
+          initial={{ opacity: 0, y: 55, scale: 0.9 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+        >
+          MERRY <span>CHRISTMAS</span>
+          <br />
+          & HAPPY NEW YEAR
+        </motion.h2>
+
+        <motion.div
+          className="christmas-divider"
+          initial={{ width: 0 }}
+          whileInView={{ width: "150px" }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.1, delay: 0.3 }}
+        />
+
+        <motion.p
+          className="christmas-message"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9, delay: 0.35 }}
+        >
+          Wishing you all Merry Christmas and Happy New Year in Advance.
+          May this season bring you joy, beautiful memories, new opportunities
+          and countless reasons to smile.
+        </motion.p>
+
+        <motion.div
+          className="christmas-wish"
+          initial={{ opacity: 0, scale: 0.8 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.55 }}
+        >
+          <span>WITH LOVE</span>
+          <b>CREATIVE AUTHORITY.</b>
+        </motion.div>
+      </div>
+
+      <div className="christmas-bottom-marquee">
+        <motion.div
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+        >
+          {Array.from({ length: 4 }, (_, i) => (
+            <span key={i}>
+              MERRY CHRISTMAS <i>✦</i> HAPPY NEW YEAR <i>✦</i>
+              JOY • LOVE • PEACE <i>✦</i>
+            </span>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
 /* CONTACT */
 
 function Contact() {
@@ -567,19 +720,28 @@ function Contact() {
         <Reveal className="contact-details">
           <a href="https://wa.me/2348126968195" target="_blank" rel="noreferrer">
             <MessageCircle />
-            <div><small>WHATSAPP</small><strong>08126968195</strong></div>
+            <div>
+              <small>WHATSAPP</small>
+              <strong>08126968195</strong>
+            </div>
             <ArrowUpRight />
           </a>
 
           <a href="mailto:creativeauthority01@gmail.com">
             <Mail />
-            <div><small>EMAIL</small><strong>creativeauthority01@gmail.com</strong></div>
+            <div>
+              <small>EMAIL</small>
+              <strong>creativeauthority01@gmail.com</strong>
+            </div>
             <ArrowUpRight />
           </a>
 
           <a href="tel:09155284556">
             <Phone />
-            <div><small>PHONE</small><strong>09155284556</strong></div>
+            <div>
+              <small>PHONE</small>
+              <strong>09155284556</strong>
+            </div>
             <ArrowUpRight />
           </a>
         </Reveal>
@@ -670,6 +832,7 @@ export default function App() {
         <Services />
         <Portfolio />
         <Philosophy />
+        <ChristmasSection />
         <Contact />
         <Footer />
       </main>
@@ -679,8 +842,8 @@ export default function App() {
         className="floating-whatsapp"
         target="_blank"
         rel="noreferrer"
-        animate={{ y: [0, -7, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
+        animate={{ y: [0, -8, 0], scale: [1, 1.04, 1] }}
+        transition={{ duration: 2.2, repeat: Infinity }}
         aria-label="Chat on WhatsApp"
       >
         <MessageCircle size={23} />
