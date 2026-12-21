@@ -2,9 +2,8 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowUpRight, ArrowRight, Menu, X, Instagram,
-  Mail, Phone, MessageCircle, Palette, PenTool,
-  Camera, Sparkles, Layers, ChevronDown
+  ArrowUpRight, Menu, X, Mail, Phone, MessageCircle,
+  Palette, PenTool, Camera, Sparkles, Layers, ChevronDown
 } from "lucide-react";
 
 const LOGO = "https://ik.imagekit.io/74xswq0gzg/IMG-20261220-WA0015.jpg";
@@ -15,10 +14,149 @@ const PHOTOS = [
 ];
 
 const services = [
-  { title: "Graphic Design", icon: Palette, text: "Creative visual designs that communicate your message and make your brand stand out." },
-  { title: "Brand Identity", icon: PenTool, text: "Distinctive brand identities that give businesses a memorable and consistent presence." },
-  { title: "Content Creation", icon: Camera, text: "Engaging content that connects with audiences and gives brands a stronger voice." },
-  { title: "Creative Storytelling", icon: Layers, text: "Turning ideas and experiences into meaningful stories that inspire connection." }
+  {
+    title: "Graphic Design",
+    icon: Palette,
+    text: "Creative visual designs that communicate your message and make your brand stand out."
+  },
+  {
+    title: "Brand Identity",
+    icon: PenTool,
+    text: "Distinctive brand identities that give businesses a memorable and consistent presence."
+  },
+  {
+    title: "Content Creation",
+    icon: Camera,
+    text: "Engaging content that connects with audiences and gives brands a stronger voice."
+  },
+  {
+    title: "Creative Storytelling",
+    icon: Layers,
+    text: "Turning ideas and experiences into meaningful stories that inspire connection."
+  }
+];
+
+const projects = [
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0029.jpg?updatedAt=1797818934843",
+    title: "Creative Design 01",
+    category: "Church & Ministry"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0040.jpg?updatedAt=1797818935328",
+    title: "Creative Design 02",
+    category: "Flyers & Events"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0003.jpg?updatedAt=1797818939266",
+    title: "Creative Design 03",
+    category: "Church & Ministry"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0004.jpg?updatedAt=1797818945692",
+    title: "Creative Design 04",
+    category: "Business & Promotions"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0005.jpg?updatedAt=1797818958344",
+    title: "Creative Design 05",
+    category: "Brand & Social Media"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0002.jpg?updatedAt=1797818961607",
+    title: "Creative Design 06",
+    category: "Other Designs"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0010.jpg?updatedAt=1797818975049",
+    title: "Creative Design 07",
+    category: "Other Designs"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0009.jpg?updatedAt=1797818982867",
+    title: "Creative Design 08",
+    category: "Other Designs"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0026.jpg?updatedAt=1797818984265",
+    title: "Creative Design 09",
+    category: "Other Designs"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0008.jpg?updatedAt=1797818986401",
+    title: "Creative Design 10",
+    category: "Other Designs"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0007.jpg?updatedAt=1797818986505",
+    title: "Creative Design 11",
+    category: "Other Designs"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0014.jpg?updatedAt=1797818987250",
+    title: "Creative Design 12",
+    category: "Other Designs"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0035.jpg?updatedAt=1797818993594",
+    title: "Creative Design 13",
+    category: "Other Designs"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0013.jpg?updatedAt=1797818995843",
+    title: "Creative Design 14",
+    category: "Other Designs"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0012.jpg?updatedAt=1797818996025",
+    title: "Creative Design 15",
+    category: "Other Designs"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0016.jpg?updatedAt=1797818997806",
+    title: "Creative Design 16",
+    category: "Other Designs"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0011.jpg?updatedAt=1797819000676",
+    title: "Creative Design 17",
+    category: "Other Designs"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0021.jpg?updatedAt=1797819000885",
+    title: "Creative Design 18",
+    category: "Other Designs"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0015.jpg?updatedAt=1797819010650",
+    title: "Creative Design 19",
+    category: "Other Designs"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0022.jpg?updatedAt=1797819013017",
+    title: "Creative Design 20",
+    category: "Other Designs"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0027.jpg?updatedAt=1797819024145",
+    title: "Creative Design 21",
+    category: "Other Designs"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0041.jpg?updatedAt=1797819024962",
+    title: "Creative Design 22",
+    category: "Other Designs"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0030.jpg?updatedAt=1797819024120",
+    title: "Creative Design 23",
+    category: "Other Designs"
+  },
+  {
+    image: "https://ik.imagekit.io/74xswq0gzg/Creative%20Authority/IMG-20261221-WA0038.jpg?updatedAt=1797819031555",
+    title: "Creative Design 24",
+    category: "Other Designs"
+  }
 ];
 
 function Reveal({ children, className = "" }) {
@@ -71,7 +209,11 @@ function Header() {
         </a>
       </nav>
 
-      <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Toggle menu">
+      <button
+        className="menu-toggle"
+        onClick={() => setOpen(!open)}
+        aria-label="Toggle menu"
+      >
         {open ? <X /> : <Menu />}
       </button>
     </header>
@@ -168,7 +310,10 @@ function Hero() {
           ))}
         </div>
         <span>SCROLL TO EXPLORE</span>
-        <motion.div animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 1.5 }}>
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ repeat: Infinity, duration: 1.5 }}
+        >
           <ChevronDown size={22} />
         </motion.div>
       </div>
@@ -263,7 +408,11 @@ function Services() {
         {services.map((service, i) => {
           const Icon = service.icon;
           return (
-            <motion.div className="service-item" key={service.title} whileHover={{ x: 12 }}>
+            <motion.div
+              className="service-item"
+              key={service.title}
+              whileHover={{ x: 12 }}
+            >
               <span className="service-number">0{i + 1}</span>
               <div className="service-icon"><Icon size={25} /></div>
               <div className="service-description">
@@ -280,52 +429,123 @@ function Services() {
 }
 
 function Portfolio() {
-  const projects = [
-    { title: "BUILD YOUR IDENTITY.", category: "Brand Identity", color: "#D9FFD4" },
-    { title: "THINK BEYOND LIMITS.", category: "Graphic Design", color: "#B7F3A8" },
-    { title: "MAKE IT MATTER.", category: "Creative Content", color: "#E7FCE3" }
+  const [activeCategory, setActiveCategory] = useState("All Works");
+  const [selectedImage, setSelectedImage] = useState(null);
+
+  const categories = [
+    "All Works",
+    "Flyers & Events",
+    "Business & Promotions",
+    "Church & Ministry",
+    "Brand & Social Media",
+    "Other Designs"
   ];
+
+  const filteredProjects =
+    activeCategory === "All Works"
+      ? projects
+      : projects.filter(project => project.category === activeCategory);
 
   return (
     <section className="portfolio section-pad" id="portfolio">
       <Reveal>
-        <span className="eyebrow">03 / SELECTED CREATIONS</span>
+        <span className="eyebrow">03 / THE CREATIVE PORTFOLIO</span>
         <div className="portfolio-title">
           <h2 className="section-heading">
-            MADE TO BE<br /><span>REMEMBERED.</span>
+            IDEAS MADE<br /><span>VISIBLE.</span>
           </h2>
-          <p>A creative space for ideas, visual expressions and stories brought to life.</p>
+          <p>
+            A collection of creative works, visual identities
+            and designs crafted to make every idea stand out.
+          </p>
         </div>
       </Reveal>
 
-      <div className="project-grid">
-        {projects.map((project, i) => (
-          <Reveal key={project.title}>
-            <motion.div className="project-card" whileHover={{ y: -12 }}>
-              <div className="project-art" style={{ backgroundColor: project.color }}>
-                <span className="project-art-small">CREATIVE AUTHORITY / 0{i + 1}</span>
-                <motion.div
-                  className="project-art-title"
-                  animate={{ y: [0, -8, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, delay: i }}
-                >
-                  {project.title}
-                </motion.div>
-                <div className="project-circle" />
-                <span className="project-art-bottom">THE POWER OF CREATIVE THINKING.</span>
-              </div>
-              <div className="project-info">
-                <div>
-                  <h3>{project.category}</h3>
-                  <p>Creative Authority Collection</p>
-                </div>
-                <span>0{i + 1}</span>
-              </div>
-            </motion.div>
-          </Reveal>
+      <div className="portfolio-filters">
+        {categories.map(category => (
+          <button
+            key={category}
+            className={
+              activeCategory === category
+                ? "portfolio-filter active"
+                : "portfolio-filter"
+            }
+            onClick={() => setActiveCategory(category)}
+          >
+            {category}
+          </button>
         ))}
       </div>
-      <p className="portfolio-note">More creative projects will be showcased here.</p>
+
+      <motion.div layout className="project-grid real-project-grid">
+        <AnimatePresence mode="popLayout">
+          {filteredProjects.map((project, i) => (
+            <motion.button
+              layout
+              type="button"
+              key={project.image}
+              className="real-project-card"
+              initial={{ opacity: 0, scale: 0.9, y: 30 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.4 }}
+              whileHover={{ y: -8 }}
+              onClick={() => setSelectedImage(project)}
+              aria-label={`View ${project.title}`}
+            >
+              <div className="real-project-image">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  loading="lazy"
+                />
+                <div className="project-view">
+                  VIEW PROJECT <ArrowUpRight size={20} />
+                </div>
+              </div>
+              <div className="real-project-info">
+                <div>
+                  <span>{project.category}</span>
+                  <h3>{project.title}</h3>
+                </div>
+                <b>{String(i + 1).padStart(2, "0")}</b>
+              </div>
+            </motion.button>
+          ))}
+        </AnimatePresence>
+      </motion.div>
+
+      <p className="portfolio-note">
+        Every design tells a story. Every project creates an impression.
+      </p>
+
+      <AnimatePresence>
+        {selectedImage && (
+          <motion.div
+            className="portfolio-lightbox"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedImage(null)}
+          >
+            <button
+              className="lightbox-close"
+              onClick={() => setSelectedImage(null)}
+              aria-label="Close preview"
+            >
+              <X size={28} />
+            </button>
+            <motion.img
+              src={selectedImage.image}
+              alt={selectedImage.title}
+              initial={{ scale: 0.85 }}
+              animate={{ scale: 1 }}
+              onClick={e => e.stopPropagation()}
+            />
+            <p>{selectedImage.title}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
@@ -368,11 +588,16 @@ function Philosophy() {
 }
 
 function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    message: ""
+  });
 
   function submit(e) {
     e.preventDefault();
     const text = `Hello Creative Authority!\nName: ${form.name}\nEmail: ${form.email}\nProject: ${form.message}`;
+
     window.open(
       `https://wa.me/2348126968195?text=${encodeURIComponent(text)}`,
       "_blank"
@@ -461,7 +686,14 @@ function Footer() {
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} CREATIVE AUTHORITY. ALL RIGHTS RESERVED.</span>
         <span>
-          Developed by <a href="https://jomasmedia.com.ng" target="_blank" rel="noreferrer">Joma's Media</a>
+          Developed by{" "}
+          <a
+            href="https://jomasmedia.com.ng"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Joma’s Media
+          </a>
         </span>
       </div>
     </footer>
@@ -474,19 +706,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <div className="marquee">
-          <motion.div
-            className="marquee-track"
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
-          >
-            {[1, 2, 3, 4].map(n => (
-              <span key={n}>
-                CREATIVITY ✳ DESIGN ✳ STORYTELLING ✳ AUTHORITY ✳
-              </span>
-            ))}
-          </motion.div>
-        </div>
+        <Marquee />
         <About />
         <Services />
         <Portfolio />
@@ -494,6 +714,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+
       <motion.a
         href="https://wa.me/2348126968195"
         className="floating-whatsapp"
