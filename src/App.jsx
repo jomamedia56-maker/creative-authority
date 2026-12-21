@@ -14,6 +14,16 @@ const PHOTOS = [
   "https://ik.imagekit.io/74xswq0gzg/IMG-20261220-WA0016.jpg"
 ];
 
+const WHATSAPP_MESSAGE = `Hello Creative Authority! 👋
+
+I came across your portfolio and I'm interested in your creative services.
+
+I'd love to discuss a project with you and learn more about how we can work together.
+
+Please let me know how we can get started. Thank you!`;
+
+const WHATSAPP_LINK = `https://wa.me/2348126968195?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+
 const services = [
   {
     title: "Graphic Design",
@@ -628,7 +638,7 @@ function Contact() {
 
       <div className="contact-grid">
         <Reveal className="contact-details">
-          <a href="https://wa.me/2348126968195" target="_blank" rel="noreferrer">
+          <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer">
             <MessageCircle />
             <div><small>WHATSAPP</small><strong>08126968195</strong></div>
             <ArrowUpRight />
@@ -710,7 +720,7 @@ function Footer() {
         </span>
         <span>
           Developed by{" "}
-          <a href="https://jomasmedia.com.ng" target="_blank" rel="noreferrer">
+          <a href="https://jomamedia.com.ng" target="_blank" rel="noreferrer">
             Joma’s Media
           </a>
         </span>
@@ -739,7 +749,7 @@ export default function App() {
       </main>
 
       <motion.a
-        href="https://wa.me/2348126968195"
+        href={WHATSAPP_LINK}
         className="floating-whatsapp"
         target="_blank"
         rel="noreferrer"
