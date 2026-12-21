@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight, Menu, X, Mail, Phone, MessageCircle,
   Palette, PenTool, Camera, Layers, Sparkles, ChevronDown,
-  Send, Snowflake, Gift, Star
+  Snowflake, Star
 } from "lucide-react";
 
 const LOGO = "https://ik.imagekit.io/74xswq0gzg/IMG-20261220-WA0015.jpg";
@@ -77,25 +77,63 @@ const categories = [
   "Other Designs"
 ];
 
-const snowflakes = Array.from({ length: 34 }, (_, i) => ({
-  id: i,
-  left: `${(i * 29 + 7) % 100}%`,
-  delay: `${(i % 9) * -1.4}s`,
-  duration: `${9 + (i % 8) * 1.8}s`,
-  size: `${5 + (i % 5) * 2}px`
-}));
-
 function Reveal({ children, className = "" }) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 55, scale: 0.97 }}
+      initial={{ opacity: 0, y: 42, scale: 0.98 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
+  );
+}
+
+/* FULL WEBSITE CHRISTMAS ATMOSPHERE */
+
+function ChristmasAtmosphere() {
+  const snowflakes = Array.from({ length: 42 }, (_, i) => ({
+    id: i,
+    left: `${(i * 37) % 100}%`,
+    delay: `${(i * 0.7) % 12}s`,
+    duration: `${8 + (i % 9)}s`,
+    size: `${3 + (i % 5)}px`
+  }));
+
+  return (
+    <div className="christmas-atmosphere" aria-hidden="true">
+      <div className="christmas-lights">
+        {Array.from({ length: 32 }, (_, i) => (
+          <span key={i} style={{ animationDelay: `${i * 0.13}s` }} />
+        ))}
+      </div>
+
+      <div className="christmas-snow">
+        {snowflakes.map(flake => (
+          <span
+            key={flake.id}
+            style={{
+              left: flake.left,
+              animationDelay: flake.delay,
+              animationDuration: flake.duration,
+              width: flake.size,
+              height: flake.size
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="christmas-corner christmas-corner-left">✦</div>
+      <div className="christmas-corner christmas-corner-right">❄</div>
+
+      <div className="christmas-message">
+        <span className="christmas-star">✦</span>
+        <span>WISHING YOU ALL MERRY CHRISTMAS & HAPPY NEW YEAR IN ADVANCE</span>
+        <span className="christmas-star">✦</span>
+      </div>
+    </div>
   );
 }
 
@@ -152,7 +190,6 @@ function Hero() {
     const timer = setInterval(() => {
       setSlide(prev => (prev + 1) % PHOTOS.length);
     }, 5500);
-
     return () => clearInterval(timer);
   }, []);
 
@@ -166,21 +203,14 @@ function Hero() {
           initial={{ opacity: 0, scale: 1.09 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.4, ease: "easeInOut" }}
+          transition={{ duration: 1.3, ease: "easeInOut" }}
         />
       </AnimatePresence>
 
       <div className="hero-overlay" />
 
       <div className="hero-top">
-        <motion.img
-          src={LOGO}
-          alt="Creative Authority"
-          className="hero-logo"
-          initial={{ opacity: 0, y: -25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-        />
+        <img src={LOGO} alt="Creative Authority" className="hero-logo" />
         <span className="hero-index">
           0{slide + 1} <i>/ 02</i>
         </span>
@@ -199,10 +229,10 @@ function Hero() {
         <AnimatePresence mode="wait">
           <motion.div
             key={slide}
-            initial={{ opacity: 0, y: 45, filter: "blur(8px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            exit={{ opacity: 0, y: -25, filter: "blur(5px)" }}
-            transition={{ duration: 0.8 }}
+            initial={{ opacity: 0, y: 45, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -30 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
           >
             <h1>
               {slide === 0 ? (
@@ -220,19 +250,14 @@ function Hero() {
           </motion.div>
         </AnimatePresence>
 
-        <motion.div
-          className="hero-actions"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.45, duration: 0.8 }}
-        >
+        <div className="hero-actions">
           <a href="#portfolio" className="btn-green">
             EXPLORE MY WORK <ArrowUpRight size={18} />
           </a>
           <a href="#about" className="btn-outline">
             DISCOVER MY STORY
           </a>
-        </motion.div>
+        </div>
       </div>
 
       <motion.div
@@ -281,19 +306,34 @@ function Hero() {
 
 function Marquee() {
   return (
-    <div className="marquee">
-      <motion.div
-        className="marquee-track"
-        animate={{ x: ["0%", "-50%"] }}
-        transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
-      >
-        {[1, 2, 3, 4].map(n => (
-          <span key={n}>
-            CREATIVITY <i>✳</i> DESIGN <i>✳</i> STORYTELLING <i>✳</i> AUTHORITY <i>✳</i>
-          </span>
-        ))}
-      </motion.div>
-    </div>
+    <>
+      <div className="marquee">
+        <motion.div
+          className="marquee-track"
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+        >
+          {[1, 2, 3, 4].map(n => (
+            <span key={n}>
+              CREATIVITY <i>✳</i> DESIGN <i>✳</i> STORYTELLING <i>✳</i> AUTHORITY <i>✳</i>
+            </span>
+          ))}
+        </motion.div>
+      </div>
+
+      <div className="christmas-marquee">
+        <motion.div
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+        >
+          {[1, 2, 3, 4].map(n => (
+            <span key={n}>
+              ✦ MERRY CHRISTMAS ✦ HAPPY NEW YEAR ✦ SEASON'S GREETINGS ✦
+            </span>
+          ))}
+        </motion.div>
+      </div>
+    </>
   );
 }
 
@@ -327,14 +367,9 @@ function About() {
 
         <Reveal className="about-copy">
           <span className="green-label">HELLO, I'M CREATIVE AUTHORITY.</span>
-          <motion.h3
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-          >
+          <h3>
             Every idea deserves a voice and every brand deserves to be remembered.
-          </motion.h3>
+          </h3>
 
           <p>
             I'm Creative Authority. I turn creativity into authority.
@@ -383,11 +418,11 @@ function Services() {
             <motion.div
               className="service-item"
               key={service.title}
-              initial={{ opacity: 0, x: -35 }}
+              initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              whileHover={{ x: 10, scale: 1.01 }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
+              viewport={{ once: true }}
+              whileHover={{ x: 8, scale: 1.01 }}
+              transition={{ duration: 0.45 }}
             >
               <span className="service-number">0{i + 1}</span>
               <div className="service-icon"><Icon size={24} /></div>
@@ -460,11 +495,10 @@ function Portfolio() {
               type="button"
               key={project.image}
               className="real-project-card"
-              initial={{ opacity: 0, scale: 0.92, y: 25 }}
+              initial={{ opacity: 0, scale: 0.94, y: 25 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.92 }}
-              whileHover={{ y: -7 }}
-              transition={{ duration: 0.4 }}
+              exit={{ opacity: 0, scale: 0.94 }}
+              transition={{ duration: 0.4, delay: (i % 6) * 0.035 }}
               onClick={() => setSelectedImage(project)}
               aria-label={`View ${project.title}`}
             >
@@ -562,130 +596,6 @@ function Philosophy() {
   );
 }
 
-/* CHRISTMAS CELEBRATION */
-
-function ChristmasSection() {
-  return (
-    <section className="christmas-section" id="christmas">
-      <div className="christmas-lights" aria-hidden="true">
-        {Array.from({ length: 24 }, (_, i) => (
-          <span key={i} style={{ "--light-index": i }} />
-        ))}
-      </div>
-
-      <div className="christmas-snow" aria-hidden="true">
-        {snowflakes.map(flake => (
-          <span
-            key={flake.id}
-            style={{
-              left: flake.left,
-              animationDelay: flake.delay,
-              animationDuration: flake.duration,
-              width: flake.size,
-              height: flake.size
-            }}
-          />
-        ))}
-      </div>
-
-      <div className="christmas-glow christmas-glow-one" />
-      <div className="christmas-glow christmas-glow-two" />
-
-      <div className="christmas-content">
-        <motion.div
-          className="christmas-topline"
-          initial={{ opacity: 0, y: -25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <Snowflake size={19} />
-          <span>A SEASON OF JOY, LOVE & NEW BEGINNINGS</span>
-          <Snowflake size={19} />
-        </motion.div>
-
-        <motion.div
-          className="christmas-icon-row"
-          initial={{ opacity: 0, scale: 0.5, rotate: -15 }}
-          whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-          viewport={{ once: true }}
-          transition={{ type: "spring", stiffness: 120, damping: 9 }}
-        >
-          <Star className="christmas-star" size={27} />
-          <Gift className="christmas-gift" size={42} />
-          <Star className="christmas-star" size={27} />
-        </motion.div>
-
-        <motion.span
-          className="christmas-eyebrow"
-          initial={{ opacity: 0, letterSpacing: "0px" }}
-          whileInView={{ opacity: 1, letterSpacing: "5px" }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2 }}
-        >
-          SEASON'S GREETINGS
-        </motion.span>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 55, scale: 0.9 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-        >
-          MERRY <span>CHRISTMAS</span>
-          <br />
-          & HAPPY NEW YEAR
-        </motion.h2>
-
-        <motion.div
-          className="christmas-divider"
-          initial={{ width: 0 }}
-          whileInView={{ width: "150px" }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.1, delay: 0.3 }}
-        />
-
-        <motion.p
-          className="christmas-message"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, delay: 0.35 }}
-        >
-          Wishing you all Merry Christmas and Happy New Year in Advance.
-          May this season bring you joy, beautiful memories, new opportunities
-          and countless reasons to smile.
-        </motion.p>
-
-        <motion.div
-          className="christmas-wish"
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.55 }}
-        >
-          <span>WITH LOVE</span>
-          <b>CREATIVE AUTHORITY.</b>
-        </motion.div>
-      </div>
-
-      <div className="christmas-bottom-marquee">
-        <motion.div
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-        >
-          {Array.from({ length: 4 }, (_, i) => (
-            <span key={i}>
-              MERRY CHRISTMAS <i>✦</i> HAPPY NEW YEAR <i>✦</i>
-              JOY • LOVE • PEACE <i>✦</i>
-            </span>
-          ))}
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
 /* CONTACT */
 
 function Contact() {
@@ -720,28 +630,19 @@ function Contact() {
         <Reveal className="contact-details">
           <a href="https://wa.me/2348126968195" target="_blank" rel="noreferrer">
             <MessageCircle />
-            <div>
-              <small>WHATSAPP</small>
-              <strong>08126968195</strong>
-            </div>
+            <div><small>WHATSAPP</small><strong>08126968195</strong></div>
             <ArrowUpRight />
           </a>
 
           <a href="mailto:creativeauthority01@gmail.com">
             <Mail />
-            <div>
-              <small>EMAIL</small>
-              <strong>creativeauthority01@gmail.com</strong>
-            </div>
+            <div><small>EMAIL</small><strong>creativeauthority01@gmail.com</strong></div>
             <ArrowUpRight />
           </a>
 
           <a href="tel:09155284556">
             <Phone />
-            <div>
-              <small>PHONE</small>
-              <strong>09155284556</strong>
-            </div>
+            <div><small>PHONE</small><strong>09155284556</strong></div>
             <ArrowUpRight />
           </a>
         </Reveal>
@@ -822,7 +723,8 @@ function Footer() {
 
 export default function App() {
   return (
-    <div className="app-shell">
+    <div className="app-shell christmas-site">
+      <ChristmasAtmosphere />
       <Header />
 
       <main className="main-content">
@@ -832,7 +734,6 @@ export default function App() {
         <Services />
         <Portfolio />
         <Philosophy />
-        <ChristmasSection />
         <Contact />
         <Footer />
       </main>
@@ -842,8 +743,8 @@ export default function App() {
         className="floating-whatsapp"
         target="_blank"
         rel="noreferrer"
-        animate={{ y: [0, -8, 0], scale: [1, 1.04, 1] }}
-        transition={{ duration: 2.2, repeat: Infinity }}
+        animate={{ y: [0, -8, 0] }}
+        transition={{ duration: 2, repeat: Infinity }}
         aria-label="Chat on WhatsApp"
       >
         <MessageCircle size={23} />
